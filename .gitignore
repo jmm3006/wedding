@@ -1,0 +1,24 @@
+# Maxfiy va muhit fayllar — HECH QACHON GitHub'ga yuklamang
+backend/.env
+.env
+
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+
+# Ma'lumotlar bazasi (har bir muhitda o'zi generatsiya bo'ladi)
+backend/wedding.db
+backend/*.db
+
+# Foydalanuvchi tomonidan yuklangan fayllar (rasm/musiqa/video — bular kodning qismi emas)
+backend/uploads/gallery/*
+backend/uploads/music/*
+backend/uploads/video/*
+!backend/uploads/gallery/.gitkeep
+!backend/uploads/music/.gitkeep
+!backend/uploads/video/.gitkeep
+
+# OS fayllari
+.DS_Store
+Thumbs.db

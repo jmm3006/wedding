@@ -1,0 +1,21 @@
+[Unit]
+Description=Wedding Invite FastAPI App
+After=network.target
+
+[Service]
+# Serverdagi haqiqiy foydalanuvchi nomiga moslang (masalan: ubuntu, root, deploy)
+User=www-data
+Group=www-data
+
+# Loyiha qayerda joylashganiga qarab shu ikki yo'lni moslang:
+WorkingDirectory=/var/www/wedding-invite/backend
+ExecStart=/var/www/wedding-invite/backend/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2
+
+# .env faylidan muhit o'zgaruvchilarini o'qiydi (parol, maxfiy kalit)
+EnvironmentFile=/var/www/wedding-invite/backend/.env
+
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

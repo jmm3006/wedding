@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin panel — To'y taklifnomasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<!-- ===== LOGIN ===== -->
+<div id="login-screen" class="login-screen">
+  <form id="login-form" class="login-card">
+    <p class="login-eyebrow">Admin panel</p>
+    <h1>Kirish</h1>
+    <div class="field">
+      <label>Login</label>
+      <input type="text" id="login-username" required autocomplete="username" />
+    </div>
+    <div class="field">
+      <label>Parol</label>
+      <input type="password" id="login-password" required autocomplete="current-password" />
+    </div>
+    <button type="submit" class="btn-primary">Kirish</button>
+    <p class="login-error" id="login-error"></p>
+  </form>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div id="dashboard" class="dashboard hidden">
+  <aside class="sidebar">
+    <div class="sidebar-title">Admin</div>
+    <nav>
+      <button class="nav-btn active" data-tab="content">Asosiy ma'lumot</button>
+      <button class="nav-btn" data-tab="gallery">Galereya</button>
+      <button class="nav-btn" data-tab="music">Musiqa</button>
+      <button class="nav-btn" data-tab="video">Video</button>
+      <button class="nav-btn" data-tab="schedule">Dastur</button>
+      <button class="nav-btn" data-tab="rsvp">RSVP</button>
+      <button class="nav-btn" data-tab="guestbook">Mehmonlar daftari</button>
+      <button class="nav-btn" data-tab="theme">Dizayn</button>
+      <button class="nav-btn" data-tab="security">Xavfsizlik</button>
+    </nav>
+    <button id="logout-btn" class="logout-btn">Chiqish</button>
+  </aside>
+
+  <main class="panel">
+
+    <!-- CONTENT TAB -->
+    <section class="tab-panel active" id="tab-content">
+      <h2>Asosiy ma'lumot</h2>
+      <form id="content-form" class="grid-form">
+        <div class="field"><label>Kelin ismi</label><input id="c-bride_name" /></div>
+        <div class="field"><label>Kuyov ismi</label><input id="c-groom_name" /></div>
+        <div class="field"><label>To'y sanasi va vaqti</label><input type="datetime-local" id="c-wedding_date" /></div>
+        <div class="field"><label>Manzil (shahar)</label><input id="c-wedding_venue" /></div>
+        <div class="field full"><label>To'liq manzil</label><textarea id="c-wedding_address" rows="2"></textarea></div>
+        <div class="field"><label>Kenglik (Latitude)</label><input id="c-venue_latitude" placeholder="masalan: 41.311081" /></div>
+        <div class="field"><label>Uzunlik (Longitude)</label><input id="c-venue_longitude" placeholder="masalan: 69.240562" /></div>
+        <div class="field full">
+          <label>Google Maps havolasi (ixtiyoriy)</label>
+          <input id="c-maps_url" placeholder="https://maps.app.goo.gl/..." />
+          <small>Koordinatalarni olish uchun: Google Maps'da to'yxonangizni toping → sichqonchaning o'ng tugmasi bilan bosing → chiqqan raqamlarni (masalan 41.311081, 69.240562) nusxalab, yuqoridagi 2 ta maydonga alohida joylashtiring. Google Maps havolasini ham qo'shsangiz, "Yo'nalishni ko'rish" tugmasi aynan o'sha havolaga olib boradi.</small>
+        </div>
+        <div class="field full"><label>Hero taglayn</label><input id="c-hero_subtitle" /></div>
+        <div class="field full"><label>Hero fon rasmi URL</label><input id="c-hero_background_url" /><small>Rasmni "Galereya" bo'limidan yuklab, URL'ini shu yerga qo'ying</small></div>
+        <div class="field"><label>Hikoya sarlavhasi</label><input id="c-story_title" /></div>
+        <div class="field full"><label>Hikoya matni</label><textarea id="c-story_text" rows="4"></textarea></div>
+        <div class="field"><label>Kelin ota-onasi</label><input id="c-bride_parents" /></div>
+        <div class="field"><label>Kuyov ota-onasi</label><input id="c-groom_parents" /></div>
+        <div class="field full"><label>Iqtibos (ixtiyoriy)</label><input id="c-quote_text" /></div>
+        <div class="field"><label>Iqtibos muallifi</label><input id="c-quote_author" /></div>
+        <div class="field"><label>Footer matni</label><input id="c-footer_text" /></div>
+        <div class="field"><label>SEO sarlavha</label><input id="c-seo_title" /></div>
+        <div class="field full"><label>SEO tavsif</label><textarea id="c-seo_description" rows="2"></textarea></div>
+        <button type="submit" class="btn-primary">Saqlash</button>
+        <p class="save-status" id="content-status"></p>
+      </form>
+    </section>
+
+    <!-- GALLERY TAB -->
+    <section class="tab-panel" id="tab-gallery">
+      <h2>Galereya</h2>
+      <form id="gallery-upload-form" class="upload-row">
+        <input type="file" id="gallery-file" accept="image/*" required />
+        <input type="text" id="gallery-caption" placeholder="Izoh (ixtiyoriy)" />
+        <button type="submit" class="btn-primary">Yuklash</button>
+      </form>
+      <div class="admin-grid" id="gallery-admin-grid"></div>
+    </section>
+
+    <!-- MUSIC TAB -->
+    <section class="tab-panel" id="tab-music">
+      <h2>Musiqa</h2>
+      <form id="music-upload-form" class="upload-row wrap">
+        <input type="file" id="music-file" accept="audio/*" required />
+        <input type="text" id="music-title-input" placeholder="Qo'shiq nomi" />
+        <input type="text" id="music-artist-input" placeholder="Ijrochi" />
+        <button type="submit" class="btn-primary">Yuklash</button>
+      </form>
+      <div class="list-table" id="music-admin-list"></div>
+    </section>
+
+    <!-- VIDEO TAB -->
+    <section class="tab-panel" id="tab-video">
+      <h2>Video</h2>
+      <form id="video-upload-form" class="upload-row">
+        <input type="file" id="video-file" accept="video/*" />
+        <button type="submit" class="btn-primary">Yuklash</button>
+      </form>
+      <div id="video-current" class="current-video"></div>
+    </section>
+
+    <!-- SCHEDULE TAB -->
+    <section class="tab-panel" id="tab-schedule">
+      <h2>Marosim dasturi</h2>
+      <form id="schedule-form" class="upload-row wrap">
+        <input type="text" id="sch-time" placeholder="Vaqt (masalan 16:00)" required />
+        <input type="text" id="sch-title" placeholder="Sarlavha" required />
+        <input type="text" id="sch-desc" placeholder="Tavsif" />
+        <button type="submit" class="btn-primary">Qo'shish</button>
+      </form>
+      <div class="list-table" id="schedule-admin-list"></div>
+    </section>
+
+    <!-- RSVP TAB -->
+    <section class="tab-panel" id="tab-rsvp">
+      <h2>RSVP ro'yxati</h2>
+      <div class="list-table" id="rsvp-admin-list"></div>
+    </section>
+
+    <!-- GUESTBOOK TAB -->
+    <section class="tab-panel" id="tab-guestbook">
+      <h2>Mehmonlar daftari</h2>
+      <div class="list-table" id="guestbook-admin-list"></div>
+    </section>
+
+    <!-- THEME TAB -->
+    <section class="tab-panel" id="tab-theme">
+      <h2>Dizayn sozlamalari</h2>
+      <form id="theme-form" class="grid-form">
+
+        <div class="field full" style="margin-top:0;"><label style="color:var(--gold);font-size:0.85rem;">Ranglar</label></div>
+        <div class="field"><label>Asosiy rang (oltin)</label><input type="color" id="t-primary_color" /></div>
+        <div class="field"><label>Fon rangi</label><input type="color" id="t-secondary_color" /></div>
+        <div class="field"><label>Matn rangi</label><input type="color" id="t-accent_color" /></div>
+
+        <div class="field full"><label style="color:var(--gold);font-size:0.85rem;">Shriftlar</label></div>
+        <div class="field">
+          <label>Sarlavha shrifti</label>
+          <input id="t-heading_font" list="font-suggestions" placeholder="masalan: Playfair Display" />
+        </div>
+        <div class="field">
+          <label>Matn shrifti</label>
+          <input id="t-body_font" list="font-suggestions" placeholder="masalan: Cormorant Garamond" />
+        </div>
+        <datalist id="font-suggestions">
+          <option value="Playfair Display"></option>
+          <option value="Cormorant Garamond"></option>
+          <option value="Jost"></option>
+          <option value="Cinzel"></option>
+          <option value="Marcellus"></option>
+          <option value="Great Vibes"></option>
+          <option value="Tenor Sans"></option>
+          <option value="EB Garamond"></option>
+          <option value="Italiana"></option>
+          <option value="Josefin Sans"></option>
+        </datalist>
+        <small class="field full">Google Fonts'dagi istalgan shrift nomini yozing — sayt uni avtomatik yuklab, qo'llaydi.</small>
+
+        <div class="field full"><label style="color:var(--gold);font-size:0.85rem;">Ultra effektlar</label></div>
+        <div class="field">
+          <label>Rasmlar suzib yursinmi?</label>
+          <select id="t-images_float">
+            <option value="true">Ha, suzib yursin ✨</option>
+            <option value="false">Yo'q, qimirlamasin</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Fon zarrachalari zichligi</label>
+          <select id="t-particle_density">
+            <option value="low">Kam</option>
+            <option value="medium">O'rta</option>
+            <option value="high">Ko'p (ultra)</option>
+          </select>
+        </div>
+
+        <div class="field full"><label style="color:var(--gold);font-size:0.85rem;">Bo'limlarni yoqish / o'chirish</label></div>
+        <div class="field"><label><input type="checkbox" id="t-show_gallery" style="width:auto;margin-right:0.5rem;" />Galereya</label></div>
+        <div class="field"><label><input type="checkbox" id="t-show_schedule" style="width:auto;margin-right:0.5rem;" />Marosim dasturi</label></div>
+        <div class="field"><label><input type="checkbox" id="t-show_video" style="width:auto;margin-right:0.5rem;" />Video</label></div>
+        <div class="field"><label><input type="checkbox" id="t-show_quote" style="width:auto;margin-right:0.5rem;" />Iqtibos</label></div>
+        <div class="field"><label><input type="checkbox" id="t-show_location" style="width:auto;margin-right:0.5rem;" />Xarita/Manzil</label></div>
+        <div class="field"><label><input type="checkbox" id="t-show_guestbook" style="width:auto;margin-right:0.5rem;" />Mehmonlar daftari</label></div>
+
+        <div class="field full"><label style="color:var(--gold);font-size:0.85rem;">Maxsus CSS (ilg'or foydalanuvchilar uchun)</label></div>
+        <div class="field full">
+          <textarea id="t-custom_css" rows="8" style="font-family:monospace;font-size:0.8rem;" placeholder=".hero-names { font-size: 8rem; }
+.gallery-item { border-radius: 50%; }
+/* xohlagan CSS qoidangizni shu yerga yozing — saytga to'g'ridan-to'g'ri qo'llanadi */"></textarea>
+          <small>Bu yerga yozgan CSS kodingiz to'g'ridan-to'g'ri saytga qo'shiladi — istalgan ranglar, o'lchamlar, animatsiyalar, joylashuvlarni o'zgartira olasiz. Agar CSS bilmasangiz, bo'sh qoldiring.</small>
+        </div>
+
+        <button type="submit" class="btn-primary">Saqlash</button>
+        <p class="save-status" id="theme-status"></p>
+      </form>
+    </section>
+
+    <!-- SECURITY TAB -->
+    <section class="tab-panel" id="tab-security">
+      <h2>Parolni o'zgartirish</h2>
+      <form id="password-form" class="grid-form">
+        <div class="field full"><label>Joriy parol</label><input type="password" id="pw-current" required autocomplete="current-password" /></div>
+        <div class="field"><label>Yangi parol</label><input type="password" id="pw-new" required minlength="6" autocomplete="new-password" /></div>
+        <div class="field"><label>Yangi parolni takrorlang</label><input type="password" id="pw-confirm" required minlength="6" autocomplete="new-password" /></div>
+        <button type="submit" class="btn-primary">Parolni yangilash</button>
+        <p class="save-status" id="password-status"></p>
+      </form>
+      <p style="margin-top:1.5rem;font-size:0.8rem;color:rgba(242,238,228,0.5);max-width:520px;">
+        Parol kamida 6 belgidan iborat bo'lishi kerak. Yangilagach, keyingi safar kirishda yangi parolni kiritasiz — joriy sessiyangiz o'zgarmaydi.
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
